@@ -1,0 +1,4 @@
+* text=auto
+
+bundle/** -text
+ir_core.py -text

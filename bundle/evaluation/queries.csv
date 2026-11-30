@@ -1,0 +1,11 @@
+query_id,query_vsm,query_boolean,kriteria
+Q01,kopi bubuk,kopi AND bubuk,"Produk berupa kopi bubuk, bukan alat pembuat kopi."
+Q02,biji kopi,biji AND kopi,Produk berupa biji kopi untuk diseduh.
+Q03,monitor portable,monitor AND portable,"Monitor yang dapat dibawa, bukan aksesori saja."
+Q04,popok bayi,popok AND bayi,Produk popok untuk bayi.
+Q05,kasur springbed,kasur AND springbed,"Kasur springbed, bukan sprei atau rangka saja."
+Q06,sepatu olahraga,sepatu AND olahraga,Sepatu yang ditujukan untuk olahraga.
+Q07,tas laptop,tas AND laptop,Tas untuk membawa laptop.
+Q08,botol minum,botol AND minum,Botol untuk menyimpan air minum.
+Q09,susu bayi,susu AND bayi,Produk susu untuk bayi sesuai keterangan produk.
+Q10,headphone wireless,headphone AND wireless,"Headphone nirkabel, bukan kabel atau casing saja."

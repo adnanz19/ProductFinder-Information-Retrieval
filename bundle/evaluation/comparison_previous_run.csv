@@ -1,0 +1,5 @@
+method,total_query,jumlah_query_P@5,mean_P@5,jumlah_query_P@10,mean_P@10,referensi_P@5,referensi_P@10,selisih_P@5,selisih_P@10
+Boolean,10,10,0.5000000000000001,10,0.4,0.5,0.4,1.1102230246251565e-16,0.0
+VSM,10,10,0.48,10,0.4,0.48,0.4,0.0,0.0
+VSM_Minimal,10,10,0.48,10,0.39,0.48,0.39,0.0,0.0
+VSM_Stopword,10,10,0.48,10,0.39,0.48,0.39,0.0,0.0
