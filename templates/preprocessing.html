@@ -1,18 +1,1 @@
-{% extends 'base.html' %}{% block title %}Preprocessing — ProductFinder{%
-endblock %}{% block content %}
-<div class="page-head">
-  <div class="eyebrow">LABORATORIUM TEKS</div>
-  <h1>Text preprocessing</h1>
-  <p>Uji tahapan yang sama dengan algoritma pada notebook Colab.</p>
-</div>
-<section class="panel">
-  <form id="preprocess-form" data-endpoint="{{ url_for('preprocess_api') }}">
-    <label for="input-text">Teks uji</label
-    ><textarea id="input-text" maxlength="2000" required rows="4">
-KOPI Bubuk pilihan, dikemas dalam 250gram!</textarea
-    ><button class="primary" type="submit">Proses teks →</button>
-  </form>
-</section>
-<div id="preprocess-status" role="status" class="muted"></div>
-<div id="preprocess-results" class="steps"></div>
-{% endblock %}
+{% extends 'base.html' %}{% block title %}Preprocessing — ProductFinder{% endblock %}{% block content %}<div class="page-head"><div class="eyebrow">LABORATORIUM TEKS</div><h1>Text preprocessing</h1><p>Uji tahapan yang sama dengan algoritma pada notebook Colab.</p></div><section class="panel"><form id="preprocess-form" data-endpoint="{{ url_for('preprocess_api') }}"><label for="input-text">Teks uji</label><textarea id="input-text" maxlength="2000" required rows="4">KOPI Bubuk pilihan, dikemas dalam 250gram!</textarea><button class="primary" type="submit">Proses teks →</button></form></section><div id="preprocess-status" role="status" class="muted"></div><div id="preprocess-results" class="steps"></div>{% endblock %}
