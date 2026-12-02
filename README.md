@@ -1,89 +1,104 @@
-# ProductFinder — Website Information Retrieval (lokal)
+# ProductFinder — Website Information Retrieval (Lokal & Render Deployment)
 
-Website Flask dengan HTML/Jinja, CSS dan JavaScript vanilla. Backend memakai `ir_core.py` yang disalin dari sel modul notebook `Tokopedia_IR_Colab_Final_Flask_(1).ipynb` tanpa perubahan algoritma. Website belum di-deploy. Tidak perlu Node.js, database SQL, atau Google Colab yang aktif saat website berjalan.
+Website Flask dengan HTML/Jinja, CSS, dan JavaScript vanilla untuk Information Retrieval produk Tokopedia. Backend menggunakan `ir_core.py` dari notebook Google Colab final.
 
-## Prasyarat
+## Anggota Kelompok 7
 
-- Python yang kompatibel dengan dependensi pada `manifest.json` hasil Colab (lihat `python_colab`).
-- VS Code dan browser.
-- ZIP **`tokopedia_ir_flask_bundle.zip`** yang diunduh pada tahap 12 notebook final. ZIP berisi koleksi produk final, gambar, hasil eksperimen, dan versi library; tidak disertakan dalam paket source website ini karena belum diberikan. Jangan gunakan `products.csv` mentah sebagai pengganti koleksi terproses.
+- **Pandu Nugraha Saputra** (2310511029)
+- **Bima Adnandita** (2310511039)
+- **Muhammad Iqbal Abdurrahman** (2310511044)
+- **Vincentius Gerd** (2310511146)
 
-## Menjalankan di Windows (PowerShell)
+---
 
-1. Ekstrak ZIP source website. Buka folder `ProductFinder_Flask` di VS Code.
-2. Salin `tokopedia_ir_flask_bundle.zip` ke folder tersebut, sejajar `app.py` dan `setup_data.py`. Tidak perlu mengekstraknya manual.
-3. Jalankan perintah berikut satu per satu dari terminal PowerShell:
+## Sumber Dataset
+
+Dataset yang digunakan dalam proyek ini bersumber dari Kaggle:
+
+- **Nama Dataset**: Tokopedia Products 2025
+- **URL**: [https://www.kaggle.com/datasets/nsmlehq/tokopedia-products-2025](https://www.kaggle.com/datasets/nsmlehq/tokopedia-products-2025)
+- **Deskripsi**: Kumpulan data produk Tokopedia yang mencakup informasi nama produk, harga, kategori, deskripsi, toko, dan gambar thumbnail untuk keperluan eksperimen Information Retrieval (Boolean Model dan Vector Space Model / VSM).
+
+---
+
+## Google Colab & Source Code
+
+Seluruh proses preprocessing, eksperimen IR, perhitungan metrik, dan ekstraksi bundel dijalankan melalui Google Colab:
+
+- **Colab Notebook**: [Google Colab Link](https://colab.research.google.com/drive/1_RagaUQMOQhb9ah_h5zTgIl5J5UXXBz4?usp=sharing)
+- **Folder Colab**: `@Code_Collab/` (`Tokopedia_IR_Colab.ipynb`) menghasilkan bundel data terstruktur, indeks, dan hasil evaluasi yang diintegrasikan ke dalam aplikasi web Flask ini.
+
+---
+
+## Prasyarat Menjalankan Lokal
+
+- Python 3.10+ (atau Python 3.11/3.12)
+- VS Code / terminal
+
+---
+
+## Cara Menjalankan di Windows (PowerShell)
+
+> **PENTING**: Pastikan Anda berpindah ke dalam folder `ProductFinder-Information-Retrieval` terlebih dahulu di PowerShell sebelum menjalankan perintah-perintah di bawah ini.
 
 ```powershell
+# 1. Pindah ke folder proyek
+cd ProductFinder-Information-Retrieval
+
+# 2. Buat virtual environment
 python -m venv .venv
-.\.venv\Scripts\python.exe setup_data.py
+
+# 3. Instal dependensi Python (kompatibel dengan Python 3.10+)
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 4. Jalankan setup data (jika folder bundle belum ada / ingin impor ulang)
+# Catatan: Jika folder bundle sudah ada dan lengkap, lewati langkah setup_data.py ini.
+# Jika ingin re-import ZIP: Rename-Item .\bundle .\bundle.backup lalu jalankan setup_data.py
+# .\.venv\Scripts\python.exe setup_data.py
+
+# Lewati langkah setup_data.py jika folder bundle sudah ada dan lengkap.
+
+# 5. Jalankan verifikasi pengujian
 .\.venv\Scripts\python.exe verify.py
+
+# 6. Jalankan aplikasi web Flask
 .\.venv\Scripts\python.exe app.py
 ```
 
-Buka http://127.0.0.1:5000 di browser. Tekan Ctrl+C di terminal untuk berhenti. Tidak perlu mengaktifkan venv secara manual. Jika perintah `python` tidak ditemukan, gunakan `py` saat membuat venv. Jika port 5000 dipakai aplikasi lain, gunakan `.\.venv\Scripts\python.exe -m flask --app app:create_app run --port 5001` lalu buka URL yang ditampilkan.
+Buka `http://127.0.0.1:5000` di browser. Tekan `Ctrl+C` di terminal untuk menghentikan server.
 
-Untuk macOS/Linux ganti `.\.venv\Scripts\python.exe` menjadi `.venv/bin/python` dan gunakan `python3 -m venv .venv` jika perlu.
+---
 
-## Struktur
+## Struktur Direktori
 
 ```
-ProductFinder_Flask/
+ProductFinder-Information-Retrieval/
   app.py                        # Routing Flask + API JSON
-  ir_core.py                    # Modul persis dari notebook final
-  setup_data.py                 # Impor & validasi ZIP Colab
-  verify.py                     # Uji halaman/API + kesamaan hasil dengan Colab
-  requirements.txt              # Flask + requirements inti dari bundle
-  README.md
-  .gitignore
-  templates/
-    base.html
-    index.html
-    product.html
-    preprocessing.html
-    evaluation.html
-    about.html
-    error.html
-  static/
-    css/style.css
-    js/main.js
-    placeholder.svg
-  bundle/                       # Dibuat oleh setup_data.py
-    data/koleksi_produk.csv
-    assets/thumbnails/
-    evaluation/                 # CSV + figures
-    results/                    # Statistik + pengujian + manual calculation
-    manifest.json
-    requirements.txt
-    requirements-experiment.txt
-    ir_core.py
-    README.md
+  ir_core.py                    # Modul Information Retrieval
+  setup_data.py                 # Validasi dan setup bundel data
+  verify.py                     # Skrip verifikasi hasil dan API
+  requirements.txt              # Dependensi Python
+  README.md                     # Dokumentasi proyek
+  templates/                    # Template HTML (Jinja2)
+  static/                       # Aset statis (CSS, JS, placeholder)
+  bundle/                       # Data koleksi, aset, dan hasil eksperimen
 ```
 
-## Cara integrasi
+---
 
-Browser menerima HTML dari Flask. JavaScript mengirim JSON ke `POST /api/search` (query, method, top_k). Flask memanggil `SearchEngine.search(query, method, k)` dan mengembalikan hasil terurut. Engine dibangun sekali ketika server mulai, menggunakan kolom `processed` dari koleksi ekspor. Tipe ID dipertahankan sebagai string. Thumbnail asli dilayani melalui `/media/thumbnails/` berdasarkan `thumbnail_local`. Produk tanpa gambar menampilkan placeholder. Galeri penuh tidak disertakan dalam ZIP Colab, sehingga tidak dibuat-buat di website. Metadata adalah snapshot dataset, bukan data live.
+## Deployment di Render
 
-### Endpoint
+Aplikasi ini telah di-deploy secara online dan dapat diakses melalui tautan berikut:
 
-| Metode | Path | Fungsi |
-| --- | --- | --- |
-| GET | `/` | Pencarian |
-| POST | `/api/search` | Boolean/VSM; Top-5 atau Top-10 |
-| GET | `/product/<doc_id>` | Detail produk |
-| GET | `/preprocessing` | Demo pemrosesan teks |
-| POST | `/api/preprocessing` | Hasil preprocessing aktual |
-| GET | `/evaluation` | Evaluasi dan ablation dari file Colab |
-| GET | `/about` | Dataset, metode, perhitungan manual, pengujian Colab |
+- **Live Website**: [https://productfinder-information-retrieval.onrender.com/](https://productfinder-information-retrieval.onrender.com/)
 
-Contoh body API: `{"query":"kopi bubuk","method":"VSM","top_k":5}`. Untuk Boolean: `{"query":"kopi AND bubuk","method":"Boolean","top_k":10}`. VSM menampilkan cosine similarity; Boolean memakai indikator match 1 dan urutan ID, bukan skor similarity.
+### Langkah-langkah Deployment di Render:
 
-Evaluasi adalah snapshot eksperimen Colab, bukan dihitung otomatis untuk query pengguna baru. `verify.py` membandingkan ranking/score API terhadap `runs.csv` untuk 10 query dan dua metode utama pada Top-5/10, serta menghitung kembali metrik empat konfigurasi berdasarkan run dan label yang diekspor. Skenario ablation hanya ada di evaluasi, bukan pilihan metode pencarian utama. Jika hasil beda, periksa versi library dan Python (lihat manifest), jangan mengubah label untuk menutupi perbedaan. Hasil verifikasi belum tersedia sampai ZIP asli diimpor dan skrip dijalankan lokal.
-
-## Catatan
-
-- Jika `bundle` sudah ada dan ingin memperbarui hasil Colab, pindahkan folder lama sebagai cadangan, lalu jalankan `setup_data.py` lagi. Skrip memvalidasi checksum koleksi, kelengkapan ZIP, dan kesamaan modul IR.
-- `requirements.txt` mengacu pada versi library yang diekspor dari Colab. Jika instalasi paket gagal, gunakan versi Python kompatibel dengan paket tersebut; jangan mengganti semua versi tanpa memeriksa hasil `verify.py`.
-- Label relevansi berbantuan AI perlu diverifikasi anggota kelompok. Evaluasi menggunakan pooled judgment; Recall@10 tidak dihitung karena penilaian koleksi tidak menyeluruh.
-- Flask server lokal ini bukan konfigurasi production. Deployment belum dilakukan. Folder `bundle` sengaja diabaikan oleh Git karena data/gambar perlu ditinjau izin distribusinya sebelum dipublikasikan. Nantinya strategi hosting dan pemuatan aset dibahas terpisah.
+1. Hubungkan repository GitHub yang berisi kode sumber `ProductFinder-Information-Retrieval` ke layanan Render.
+2. Buat **Web Service** baru di dashboard Render.
+3. Konfigurasi build dan start command:
+   - **Environment**: Python 3
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `python app.py`
+4. Pastikan file data bundle atau direktori yang diperlukan ikut terunggah atau dikonfigurasi dengan benar agar engine IR dapat memuat indeks saat server startup.
